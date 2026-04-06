@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediScan AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>MediScan AI</h1>
+    <p>Smart Symptom & Risk Detector</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Symptom Checker</h2>
+
+      <form id="symptomForm">
+        <label for="age">Age</label>
+        <input type="number" id="age" required />
+
+        <label for="gender">Gender</label>
+        <select id="gender" required>
+          <option value="">Select</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="symptoms">Symptoms (comma separated)</label>
+        <input
+          type="text"
+          id="symptoms"
+          placeholder="fever, cough"
+          required
+        />
+
+        <label for="duration">Duration</label>
+        <input
+          type="text"
+          id="duration"
+          placeholder="2 days"
+          required
+        />
+
+        <label for="medical_history">Medical History</label>
+        <input
+          type="text"
+          id="medical_history"
+          placeholder="None"
+          required
+        />
+
+        <button type="submit">Analyze Symptoms</button>
+      </form>
+    </section>
+
+    <section class="card hidden" id="resultSection">
+      <h2>Analysis Result</h2>
+
+      <p><strong>Possible Conditions:</strong></p>
+      <ul id="conditionsList"></ul>
+
+      <p><strong>Urgency:</strong> <span id="urgencyBadge"></span></p>
+
+      <p><strong>Next Steps:</strong></p>
+      <ul id="stepsList"></ul>
+
+      <p><strong>Red Flags:</strong></p>
+      <ul id="flagsList"></ul>
+
+      <p class="disclaimer" id="disclaimerText"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
